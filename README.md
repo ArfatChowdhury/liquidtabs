@@ -1,37 +1,130 @@
-# React Native Skia
+# liquidtabs
 
-High-performance 2d Graphics for React Native using Skia
+A high-performance React Native UI library for fluid, animated tab components — built on top of [Skia](https://skia.org/) via [`@shopify/react-native-skia`](https://github.com/Shopify/react-native-skia).
 
-[![CI](https://github.com/Shopify/react-native-skia/actions/workflows/ci.yml/badge.svg)](https://github.com/Shopify/react-native-skia/actions/workflows/tests.yml)
-[![npm version](https://img.shields.io/npm/v/@shopify/react-native-skia.svg?style=flat)](https://www.npmjs.com/package/@shopify/react-native-skia)
-[![issues](https://img.shields.io/github/issues/shopify/react-native-skia.svg?style=flat)](https://github.com/shopify/react-native-skia/issues)
+---
 
-<img width="400" alt="skia" src="https://user-images.githubusercontent.com/306134/146549218-b7959ad9-0107-4c1c-b439-b96c780f5230.png">
+## Overview
 
-Checkout the full documentation [here](https://shopify.github.io/react-native-skia).
+`liquidtabs` leverages the Skia 2D graphics engine to render smooth, GPU-accelerated tab animations in React Native apps. It is based on the `react-native-skia` monorepo and extends it with custom tab UI components.
 
-React Native Skia brings the Skia Graphics Library to React Native. Skia serves as the graphics engine for Google Chrome and Chrome OS, Android, Flutter, Mozilla Firefox and Firefox OS, and many other products.
+---
+
+## Monorepo Structure
+
+```
+.
+├── apps/
+│   ├── example/        # Example React Native app (iOS & Android)
+│   ├── docs/           # Documentation site
+│   ├── headless/       # Headless test runner
+│   ├── remotion/       # Remotion video rendering app
+│   └── web-app/        # Web demo
+├── packages/
+│   └── skia/           # Core @shopify/react-native-skia package
+├── externals/          # Native Skia / Dawn prebuilt binaries
+├── turbo.json          # Turborepo config
+└── package.json
+```
+
+---
+
+## Prerequisites
+
+| Tool | Version |
+|---|---|
+| Node.js | v18+ |
+| Yarn | v3.6.4 (via Corepack) |
+| React Native | 0.73+ |
+| Xcode | 14+ (iOS) |
+| Android Studio | Hedgehog+ (Android) |
+
+---
 
 ## Getting Started
 
-[Installation instructions](https://shopify.github.io/react-native-skia/docs/getting-started/installation/)
+### Install dependencies
 
-## Contributing
+```bash
+corepack enable
+yarn install
+```
 
-For detailed information on library development, building, testing, and contributing guidelines, please see [CONTRIBUTING.md](packages/skia/CONTRIBUTING.md).
+### Run the example app
 
-## Graphite
+```bash
+# iOS
+cd apps/example
+yarn pod:install
+yarn ios
 
-Skia has two backends: Ganesh and Graphite. Ganesh is the default backend.
-Graphite is available as an experimental preview in the `@next` distribution channel:
+# Android
+cd apps/example
+yarn android
+```
 
-```sh
+### Run all builds via Turborepo
+
+```bash
+yarn build
+```
+
+---
+
+## Installation (as a library)
+
+```bash
+yarn add @shopify/react-native-skia
+```
+
+For full installation instructions including native setup, see the [official docs](https://shopify.github.io/react-native-skia/docs/getting-started/installation/).
+
+---
+
+## Skia Backends
+
+| Backend | Status | Notes |
+|---|---|---|
+| **Ganesh** | ✅ Default | Stable, production-ready |
+| **Graphite** | ⚠️ Experimental | `@next` channel, Android API 26+ |
+
+To use Graphite:
+
+```bash
 yarn add @shopify/react-native-skia@next
 ```
 
-**This is highly experimental and not recommended for production use.**
-Skia Graphite requires Android API Level 26 or above.
+---
 
-If you prefer to build Skia yourself with Graphite support, you can do so with `SK_GRAPHITE=1 yarn build-skia`.
-React Native Skia automatically detects Graphite via a marker file included in the prebuilt libs.
-  
+## Scripts
+
+| Command | Description |
+|---|---|
+| `yarn lint` | Run linter across all packages |
+| `yarn tsc` | TypeScript type-check |
+| `yarn test` | Run tests |
+| `yarn build` | Build all packages |
+| `yarn build:android` | Build Android native |
+| `yarn build:ios` | Build iOS native |
+
+---
+
+## Tech Stack
+
+- **React Native** — Cross-platform mobile framework
+- **Skia** — Google's 2D graphics engine (powers Chrome, Flutter, Android)
+- **Turborepo** — Monorepo build system
+- **Yarn Workspaces** — Package management
+- **TypeScript** — Type-safe development
+
+---
+
+## Contributing
+
+See [CONTRIBUTING.md](packages/skia/CONTRIBUTING.md) for build and contribution guidelines.
+
+---
+
+## License
+
+MIT — see [LICENSE.md](LICENSE.md)
